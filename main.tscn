@@ -1,0 +1,391 @@
+[gd_scene format=3 uid="uid://bgcsaphfdwwjs"]
+
+[ext_resource type="Script" uid="uid://fx14v3ti2yir" path="res://player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://dpctpn715fu3m" path="res://bouncy.gd" id="2_bouncy"]
+[ext_resource type="Script" uid="uid://b46hg1xr421ge" path="res://hazard.gd" id="3_hazard"]
+[ext_resource type="AudioStream" uid="uid://clho7b12j2q8q" path="res://BeepBox-Song.wav" id="4_music"]
+[ext_resource type="Script" path="res://win_box.gd" id="5_winbox"]
+[ext_resource type="Script" path="res://stats_label.gd" id="6_hud"]
+
+[sub_resource type="RectangleShape2D" id="Shape_1450x40"]
+size = Vector2(1450, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_40x60"]
+size = Vector2(40, 60)
+
+[sub_resource type="RectangleShape2D" id="Shape_40x1000"]
+size = Vector2(40, 1000)
+
+[sub_resource type="RectangleShape2D" id="Shape_40x410"]
+size = Vector2(40, 410)
+
+[sub_resource type="RectangleShape2D" id="Shape_340x160"]
+size = Vector2(340, 160)
+
+[sub_resource type="RectangleShape2D" id="Shape_690x160"]
+size = Vector2(690, 160)
+
+[sub_resource type="RectangleShape2D" id="Shape_2480x40"]
+size = Vector2(2480, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_40x170"]
+size = Vector2(40, 170)
+
+[sub_resource type="RectangleShape2D" id="Shape_40x400"]
+size = Vector2(40, 400)
+
+[sub_resource type="RectangleShape2D" id="Shape_40x330"]
+size = Vector2(40, 330)
+
+[sub_resource type="RectangleShape2D" id="Shape_40x200"]
+size = Vector2(40, 200)
+
+[sub_resource type="RectangleShape2D" id="Shape_40x40"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_20x180"]
+size = Vector2(20, 180)
+
+[sub_resource type="RectangleShape2D" id="Shape_20x160"]
+size = Vector2(20, 160)
+
+[sub_resource type="RectangleShape2D" id="Shape_20x240"]
+size = Vector2(20, 240)
+
+[sub_resource type="RectangleShape2D" id="Shape_20x280"]
+size = Vector2(20, 280)
+
+[sub_resource type="RectangleShape2D" id="Shape_40x240"]
+size = Vector2(40, 240)
+
+[sub_resource type="RectangleShape2D" id="Shape_winbox"]
+size = Vector2(140, 140)
+
+[node name="Main" type="Node2D" unique_id=134812799]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1000000001]
+stream = ExtResource("4_music")
+volume_db = -2.4988
+autoplay = true
+
+[node name="die thing" type="Area2D" parent="." unique_id=1093898781]
+position = Vector2(1025, 630)
+script = ExtResource("3_hazard")
+spawn_point = Vector2(150, 480)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="die thing" unique_id=1712743737]
+shape = SubResource("Shape_1450x40")
+
+[node name="Visual" type="Polygon2D" parent="die thing" unique_id=495348707]
+color = Color(1, 0.2, 0.2, 1)
+polygon = PackedVector2Array(-725, -20, 725, -20, 725, 20, -725, 20)
+
+[node name="Goal" type="Node2D" parent="." unique_id=484062738]
+position = Vector2(2248, 424)
+scale = Vector2(2, 2)
+
+[node name="Flag" type="Polygon2D" parent="Goal" unique_id=1475343550]
+position = Vector2(-25.5, 282.5)
+color = Color(0.3, 1, 0.4, 1)
+polygon = PackedVector2Array(3, -300, 60, -282, 3, -264)
+
+[node name="WinBox" type="Area2D" parent="Goal/Flag"]
+position = Vector2(30, -282)
+script = ExtResource("5_winbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal/Flag/WinBox"]
+shape = SubResource("Shape_winbox")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1145042655]
+position = Vector2(150, 480)
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1632673402]
+shape = SubResource("Shape_40x60")
+
+[node name="Visual" type="Polygon2D" parent="Player" unique_id=341535164]
+color = Color(0.3, 0.7, 1, 1)
+polygon = PackedVector2Array(-20, -30, 20, -30, 20, 30, -20, 30)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2105183560]
+limit_left = 0
+limit_top = 0
+limit_right = 2400
+limit_bottom = 648
+position_smoothing_enabled = true
+
+[node name="walls" type="Node" parent="." unique_id=222451765]
+
+[node name="LeftWall" type="StaticBody2D" parent="walls" unique_id=382879104]
+position = Vector2(-20, 200)
+script = ExtResource("2_bouncy")
+mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/LeftWall" unique_id=392336563]
+shape = SubResource("Shape_40x1000")
+
+[node name="WallD" type="StaticBody2D" parent="walls" unique_id=989101730]
+position = Vector2(1460, 495)
+script = ExtResource("2_bouncy")
+mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/WallD" unique_id=1035315604]
+shape = SubResource("Shape_40x410")
+
+[node name="Visual" type="Polygon2D" parent="walls/WallD" unique_id=360573319]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-20, -205, 20, -205, 20, 205, -20, 205)
+
+[node name="florp" type="StaticBody2D" parent="walls" unique_id=362865319]
+position = Vector2(130, 620)
+script = ExtResource("2_bouncy")
+mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/florp" unique_id=1193515048]
+shape = SubResource("Shape_340x160")
+
+[node name="Visual" type="Polygon2D" parent="walls/florp" unique_id=1150680308]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-170, -80, 170, -80, 170, 80, -170, 80)
+
+[node name="florm" type="StaticBody2D" parent="walls" unique_id=407311426]
+position = Vector2(2095, 620)
+script = ExtResource("2_bouncy")
+mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/florm" unique_id=568101789]
+shape = SubResource("Shape_690x160")
+
+[node name="Visual" type="Polygon2D" parent="walls/florm" unique_id=1138866471]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-345, -80, 345, -80, 345, 80, -345, 80)
+
+[node name="wall on right" type="StaticBody2D" parent="walls" unique_id=1567015507]
+position = Vector2(2420, 200)
+script = ExtResource("2_bouncy")
+mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/wall on right" unique_id=174499078]
+shape = SubResource("Shape_40x1000")
+
+[node name="roof" type="StaticBody2D" parent="walls" unique_id=1228172306]
+position = Vector2(1200, -20)
+script = ExtResource("2_bouncy")
+mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/roof" unique_id=264791701]
+shape = SubResource("Shape_2480x40")
+
+[node name="wall a" type="StaticBody2D" parent="walls" unique_id=1701316905]
+position = Vector2(560, 85)
+script = ExtResource("2_bouncy")
+mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/wall a" unique_id=383329245]
+shape = SubResource("Shape_40x170")
+
+[node name="Visual" type="Polygon2D" parent="walls/wall a" unique_id=1883896210]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-20, -85, 20, -85, 20, 85, -20, 85)
+
+[node name="wall b" type="StaticBody2D" parent="walls" unique_id=1829179943]
+position = Vector2(860, 500)
+script = ExtResource("2_bouncy")
+mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/wall b" unique_id=1401347014]
+shape = SubResource("Shape_40x400")
+
+[node name="Visual" type="Polygon2D" parent="walls/wall b" unique_id=1554838853]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-20, -200, 20, -200, 20, 200, -20, 200)
+
+[node name="wall c" type="StaticBody2D" parent="walls" unique_id=1623009001]
+position = Vector2(1160, 165)
+script = ExtResource("2_bouncy")
+mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/wall c" unique_id=2051754705]
+shape = SubResource("Shape_40x330")
+
+[node name="Visual" type="Polygon2D" parent="walls/wall c" unique_id=1623950883]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-20, -165, 20, -165, 20, 165, -20, 165)
+
+[node name="wall c 2 eleteirc boglog" type="StaticBody2D" parent="walls" unique_id=1313499640]
+position = Vector2(1160, 600)
+script = ExtResource("2_bouncy")
+mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls/wall c 2 eleteirc boglog" unique_id=1548244970]
+shape = SubResource("Shape_40x200")
+
+[node name="Visual" type="Polygon2D" parent="walls/wall c 2 eleteirc boglog" unique_id=736529598]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-20, -100, 20, -100, 20, 100, -20, 100)
+
+[node name="pads" type="Node" parent="." unique_id=818838104]
+
+[node name="pad of the 1" type="StaticBody2D" parent="pads" unique_id=961339412]
+position = Vector2(420, 500)
+script = ExtResource("2_bouncy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pads/pad of the 1" unique_id=697861207]
+shape = SubResource("Shape_40x40")
+
+[node name="Visual" type="Polygon2D" parent="pads/pad of the 1" unique_id=1555446314]
+color = Color(1, 0.6, 0.2, 1)
+polygon = PackedVector2Array(-20, -20, 20, -20, 20, 20, -20, 20)
+
+[node name="pad pillar 1" type="StaticBody2D" parent="pads" unique_id=415059460]
+position = Vector2(420, 610)
+script = ExtResource("2_bouncy")
+mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pads/pad pillar 1" unique_id=1196943680]
+shape = SubResource("Shape_20x180")
+
+[node name="Visual" type="Polygon2D" parent="pads/pad pillar 1" unique_id=276025293]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-10, -90, 10, -90, 10, 90, -10, 90)
+
+[node name="pad of the 2" type="StaticBody2D" parent="pads" unique_id=1056140171]
+position = Vector2(700, 520)
+script = ExtResource("2_bouncy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pads/pad of the 2" unique_id=1292614012]
+shape = SubResource("Shape_40x40")
+
+[node name="Visual" type="Polygon2D" parent="pads/pad of the 2" unique_id=611831726]
+color = Color(1, 0.6, 0.2, 1)
+polygon = PackedVector2Array(-20, -20, 20, -20, 20, 20, -20, 20)
+
+[node name="pad pillar 2" type="StaticBody2D" parent="pads" unique_id=1409173119]
+position = Vector2(700, 620)
+script = ExtResource("2_bouncy")
+mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pads/pad pillar 2" unique_id=1605438955]
+shape = SubResource("Shape_20x160")
+
+[node name="Visual" type="Polygon2D" parent="pads/pad pillar 2" unique_id=895883329]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-10, -80, 10, -80, 10, 80, -10, 80)
+
+[node name="pad of the 3" type="StaticBody2D" parent="pads" unique_id=751969863]
+position = Vector2(1000, 440)
+script = ExtResource("2_bouncy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pads/pad of the 3" unique_id=733529701]
+shape = SubResource("Shape_40x40")
+
+[node name="Visual" type="Polygon2D" parent="pads/pad of the 3" unique_id=1777151228]
+color = Color(1, 0.6, 0.2, 1)
+polygon = PackedVector2Array(-20, -20, 20, -20, 20, 20, -20, 20)
+
+[node name="pad pillar 3" type="StaticBody2D" parent="pads" unique_id=764558621]
+position = Vector2(1000, 580)
+script = ExtResource("2_bouncy")
+mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pads/pad pillar 3" unique_id=60256350]
+shape = SubResource("Shape_20x240")
+
+[node name="Visual" type="Polygon2D" parent="pads/pad pillar 3" unique_id=120761511]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-10, -120, 10, -120, 10, 120, -10, 120)
+
+[node name="paf 4" type="StaticBody2D" parent="pads" unique_id=1466630554]
+position = Vector2(1300, 520)
+script = ExtResource("2_bouncy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pads/paf 4" unique_id=471540460]
+shape = SubResource("Shape_40x40")
+
+[node name="Visual" type="Polygon2D" parent="pads/paf 4" unique_id=1371041042]
+color = Color(1, 0.6, 0.2, 1)
+polygon = PackedVector2Array(-20, -20, 20, -20, 20, 20, -20, 20)
+
+[node name="pilar pad 4" type="StaticBody2D" parent="pads" unique_id=259133028]
+position = Vector2(1300, 620)
+script = ExtResource("2_bouncy")
+mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pads/pilar pad 4" unique_id=1957717830]
+shape = SubResource("Shape_20x160")
+
+[node name="Visual" type="Polygon2D" parent="pads/pilar pad 4" unique_id=173264144]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-10, -80, 10, -80, 10, 80, -10, 80)
+
+[node name="5 pad" type="StaticBody2D" parent="pads" unique_id=581091713]
+position = Vector2(1600, 400)
+script = ExtResource("2_bouncy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pads/5 pad" unique_id=1315156929]
+shape = SubResource("Shape_40x40")
+
+[node name="Visual" type="Polygon2D" parent="pads/5 pad" unique_id=1885986342]
+color = Color(1, 0.6, 0.2, 1)
+polygon = PackedVector2Array(-20, -20, 20, -20, 20, 20, -20, 20)
+
+[node name="pad 5 oillar" type="StaticBody2D" parent="pads" unique_id=22278193]
+position = Vector2(1600, 560)
+script = ExtResource("2_bouncy")
+mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pads/pad 5 oillar" unique_id=31806590]
+shape = SubResource("Shape_20x280")
+
+[node name="Visual" type="Polygon2D" parent="pads/pad 5 oillar" unique_id=479306246]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-10, -140, 10, -140, 10, 140, -10, 140)
+
+[node name="steps" type="Node" parent="." unique_id=863835797]
+
+[node name="step 1" type="StaticBody2D" parent="steps" unique_id=221304313]
+position = Vector2(1870, 520)
+script = ExtResource("2_bouncy")
+mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="steps/step 1" unique_id=1561468892]
+shape = SubResource("Shape_40x40")
+
+[node name="Visual" type="Polygon2D" parent="steps/step 1" unique_id=64053487]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-20, -20, 20, -20, 20, 20, -20, 20)
+
+[node name="step 5" type="StaticBody2D" parent="steps" unique_id=78683230]
+position = Vector2(2030, 440)
+script = ExtResource("2_bouncy")
+mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="steps/step 5" unique_id=4084205]
+shape = SubResource("Shape_40x200")
+
+[node name="Visual" type="Polygon2D" parent="steps/step 5" unique_id=944713410]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-20, -100, 20, -100, 20, 100, -20, 100)
+
+[node name="stop 6" type="StaticBody2D" parent="steps" unique_id=176848327]
+position = Vector2(2070, 420)
+script = ExtResource("2_bouncy")
+mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="steps/stop 6" unique_id=1347072959]
+shape = SubResource("Shape_40x240")
+
+[node name="Visual" type="Polygon2D" parent="steps/stop 6" unique_id=1845615432]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-20, -120, 20, -120, 20, 120, -20, 120)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="HUD"]
+script = ExtResource("6_hud")
+offset_left = 16.0
+offset_top = 12.0
+theme_override_font_sizes/font_size = 28
+text = "Time: 0:00.00\nBumps: 0"
+
+[connection signal="body_entered" from="Goal/Flag/WinBox" to="Goal/Flag/WinBox" method="_on_body_entered"]
