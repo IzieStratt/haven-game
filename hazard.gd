@@ -9,3 +9,4 @@ func _on_body_entered(body):
 	if body is CharacterBody2D:
 		body.global_position = spawn_point
 		body.velocity = Vector2.ZERO
+		Global.reset()

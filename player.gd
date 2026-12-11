@@ -10,9 +10,7 @@ var bounce_time = 0.0
 var facing = 1.0
 
 func _ready():
-	Global.start_time = Time.get_ticks_msec()
-	Global.bumps = 0
-	Global.won = false
+	Global.reset()
 
 func apply_bounce(impulse):
 	var n = impulse.normalized()
